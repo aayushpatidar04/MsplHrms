@@ -61,7 +61,15 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            ] + (defined(Mysql::class.'::ATTR_SSL_VERIFY_SERVER_CERT') ? [
+                Mysql::ATTR_SSL_VERIFY_SERVER_CERT => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT'),
+            ] : []), fn ($value) => $value !== null) : [],
+        ],
+
+        // Read-only source (or staging copy) for `php artisan kpi:import`.
+        'legacy_kpi' => [
+            'driver' => 'mariadb', 'host' => env('LEGACY_KPI_HOST', env('DB_HOST', '127.0.0.1')), 'port' => env('LEGACY_KPI_PORT', env('DB_PORT', '3306')), 'database' => env('LEGACY_KPI_DATABASE', 'kpi_staging'),
+            'username' => env('LEGACY_KPI_USERNAME', env('DB_USERNAME')), 'password' => env('LEGACY_KPI_PASSWORD', env('DB_PASSWORD')), 'charset' => 'utf8mb4', 'collation' => 'utf8mb4_unicode_ci', 'prefix' => '', 'strict' => false,
         ],
 
         'mariadb' => [
@@ -81,7 +89,9 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            ] + (defined(Mysql::class.'::ATTR_SSL_VERIFY_SERVER_CERT') ? [
+                Mysql::ATTR_SSL_VERIFY_SERVER_CERT => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT'),
+            ] : []), fn ($value) => $value !== null) : [],
         ],
 
         'pgsql' => [

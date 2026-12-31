@@ -1,0 +1,8 @@
+[Unit]
+Description=MSPL HRMS: scheduled tasks
+
+[Service]
+Type=oneshot
+User=hrms
+WorkingDirectory=/var/www/mspl-hrms
+ExecStart=/usr/bin/php artisan schedule:run

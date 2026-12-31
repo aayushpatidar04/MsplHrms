@@ -1,0 +1,9 @@
+.git
+.env
+node_modules
+vendor
+mobile
+public/build
+storage/logs/*
+storage/inertia-devtools
+tests

@@ -1,0 +1,4 @@
+storeFile=/absolute/path/to/mspl-upload.jks
+storePassword=
+keyAlias=upload
+keyPassword=

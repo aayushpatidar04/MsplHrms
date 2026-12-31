@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    // Path to the Firebase service account JSON. Keep it outside the repository.
+    'fcm' => ['credentials' => env('FCM_CREDENTIALS')],
+
 ];

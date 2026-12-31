@@ -17,6 +17,14 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->unsignedBigInteger('employee_id')->nullable()->unique();
+            $table->string('phone', 20)->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->boolean('must_change_password')->default(false);
+            $table->text('two_factor_secret')->nullable();
+            $table->dateTime('two_factor_confirmed_at')->nullable();
+            $table->dateTime('last_login_at')->nullable();
+            $table->unsignedBigInteger('legacy_id')->nullable()->index();
             $table->rememberToken();
             $table->timestamps();
         });

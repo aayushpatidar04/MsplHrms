@@ -1,0 +1,38 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db: { image: 'mariadb:11.4', env: { MARIADB_ROOT_PASSWORD: ci, MARIADB_DATABASE: hrms_test }, ports: ['3306:3306'], options: '--health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20' }
+      redis: { image: 'redis:7', ports: ['6379:6379'] }
+    env: { DB_HOST: 127.0.0.1, DB_USERNAME: root, DB_PASSWORD: ci }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'redis, pdo_mysql, pdo_sqlite, intl, gd, zip, pcntl' }
+      - run: composer install --prefer-dist --no-interaction
+      - run: vendor/bin/pint --test
+      - run: php artisan test
+      - run: php artisan test tests/Concurrency
+      - run: composer audit
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run types:check
+      - run: npm test
+      - run: npm run build
+  mobile:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: bash tool/bootstrap.sh
+      - run: flutter analyze
+      - run: flutter test

@@ -1,0 +1,1097 @@
+{
+    "info": {
+        "name": "MSPL HRMS API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "auth",
+            "item": [
+                {
+                    "name": "POST auth/login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/auth/login",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"\",\n    \"password\": \"\",\n    \"device_uuid\": \"\",\n    \"platform\": \"\",\n    \"code\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST auth/forgot-password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/auth/forgot-password",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST auth/logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/auth/logout",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "integrations",
+            "item": [
+                {
+                    "name": "POST integrations/{code}/webhook",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/integrations/:code/webhook",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"records\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "biometric",
+            "item": [
+                {
+                    "name": "POST biometric/punches",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/biometric/punches",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"punches\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "me",
+            "item": [
+                {
+                    "name": "GET me",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/me"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dashboard",
+            "item": [
+                {
+                    "name": "GET dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/dashboard"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "devices",
+            "item": [
+                {
+                    "name": "POST devices/register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/devices/register",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"device_uuid\": \"\",\n    \"platform\": \"\",\n    \"token\": \"\",\n    \"model\": \"\",\n    \"app_version\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE devices/{id}",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/devices/:id"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "attendance",
+            "item": [
+                {
+                    "name": "POST attendance/{direction}",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/attendance/:direction",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"uuid\": \"\",\n    \"source\": \"\",\n    \"latitude\": \"\",\n    \"longitude\": \"\",\n    \"accuracy\": \"\",\n    \"offline\": \"\",\n    \"device_time\": \"\",\n    \"selfie\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET attendance/history",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/attendance/history"
+                    }
+                },
+                {
+                    "name": "POST attendance/regularizations",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/attendance/regularizations",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"employee_id\": \"\",\n    \"work_date\": \"\",\n    \"requested_in\": \"\",\n    \"requested_out\": \"\",\n    \"reason\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET attendance/regularizations",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/attendance/regularizations"
+                    }
+                },
+                {
+                    "name": "POST attendance/outdoor-duties",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/attendance/outdoor-duties",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"employee_id\": \"\",\n    \"type\": \"\",\n    \"from_date\": \"\",\n    \"to_date\": \"\",\n    \"location\": \"\",\n    \"purpose\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET attendance/outdoor-duties",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/attendance/outdoor-duties"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "leave",
+            "item": [
+                {
+                    "name": "GET leave/balance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/leave/balance"
+                    }
+                },
+                {
+                    "name": "POST leave/requests",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/leave/requests",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"employee_id\": \"\",\n    \"leave_type_id\": \"\",\n    \"from_date\": \"\",\n    \"to_date\": \"\",\n    \"is_half_day\": \"\",\n    \"half_day_session\": \"\",\n    \"reason\": \"\",\n    \"handover_employee_id\": \"\",\n    \"handover_notes\": \"\",\n    \"document_path\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET leave/requests",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/leave/requests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "loans",
+            "item": [
+                {
+                    "name": "POST loans",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/loans",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"employee_id\": \"\",\n    \"loan_type_id\": \"\",\n    \"amount\": \"\",\n    \"instalments\": \"\",\n    \"start_month\": \"\",\n    \"purpose\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET loans",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/loans"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "assets",
+            "item": [
+                {
+                    "name": "POST assets/requests",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/assets/requests",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"employee_id\": \"\",\n    \"asset_category_id\": \"\",\n    \"justification\": \"\",\n    \"estimated_cost\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET assets/requests",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/assets/requests"
+                    }
+                },
+                {
+                    "name": "GET assets",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/assets"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "resignations",
+            "item": [
+                {
+                    "name": "POST resignations",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resignations",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"employee_id\": \"\",\n    \"submitted_on\": \"\",\n    \"reason\": \"\",\n    \"requested_last_day\": \"\",\n    \"approved_last_day\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET resignations",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resignations"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "approvals",
+            "item": [
+                {
+                    "name": "GET approvals/pending",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/approvals/pending"
+                    }
+                },
+                {
+                    "name": "POST approvals/{task}/{action}",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/approvals/:task/:action",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"comments\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "notifications",
+            "item": [
+                {
+                    "name": "GET notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/notifications"
+                    }
+                },
+                {
+                    "name": "PATCH notifications/{id}/read",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/notifications/:id/read",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST notifications/read-all",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/notifications/read-all",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "payroll",
+            "item": [
+                {
+                    "name": "GET payroll/payslips",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/payroll/payslips"
+                    }
+                },
+                {
+                    "name": "GET payroll/payslips/{id}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/payroll/payslips/:id"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "kpi",
+            "item": [
+                {
+                    "name": "GET kpi/my-performance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/kpi/my-performance"
+                    }
+                },
+                {
+                    "name": "POST kpi/entries",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/kpi/entries",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"date\": \"\",\n    \"entries\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET kpi/review",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/kpi/review"
+                    }
+                },
+                {
+                    "name": "POST kpi/review",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/kpi/review",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ids\": \"\",\n    \"approve\": \"\",\n    \"note\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expenses",
+            "item": [
+                {
+                    "name": "POST expenses",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/expenses",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"client_uuid\": \"\",\n    \"title\": \"\",\n    \"items\": \"\",\n    \"submit\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET expenses",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/expenses"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "incentives",
+            "item": [
+                {
+                    "name": "GET incentives",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/incentives"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "tasks",
+            "item": [
+                {
+                    "name": "GET tasks",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/tasks"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "announcements",
+            "item": [
+                {
+                    "name": "GET announcements",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/announcements"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "helpdesk",
+            "item": [
+                {
+                    "name": "GET helpdesk/tickets",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/helpdesk/tickets"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "documents",
+            "item": [
+                {
+                    "name": "GET documents",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/documents"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "trainings",
+            "item": [
+                {
+                    "name": "GET trainings",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/trainings"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "team",
+            "item": [
+                {
+                    "name": "GET team/attendance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/team/attendance"
+                    }
+                },
+                {
+                    "name": "GET team/performance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/team/performance"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "resources",
+            "item": [
+                {
+                    "name": "GET resources",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources"
+                    }
+                },
+                {
+                    "name": "GET resources/{resource}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource"
+                    }
+                },
+                {
+                    "name": "POST resources/{resource}",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET resources/{resource}/form",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource/form"
+                    }
+                },
+                {
+                    "name": "GET resources/{resource}/{id}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource/:id"
+                    }
+                },
+                {
+                    "name": "PUT resources/{resource}/{id}",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource/:id",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST resources/{resource}/{id}/submit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource/:id/submit",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST resources/{resource}/{id}/withdraw",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource/:id/withdraw",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST resources/{resource}/{id}/actions/{action}",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/resources/:resource/:id/actions/:action",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "lookup",
+            "item": [
+                {
+                    "name": "GET lookup/{table}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{base_url}}/api/v1/lookup/:table"
+                    }
+                }
+            ]
+        }
+    ]
+}

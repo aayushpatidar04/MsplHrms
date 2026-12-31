@@ -1,58 +1,54 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MSPL HRMS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+One HR system for Mahavir Sys Power Pvt. Ltd., with the KPI software built in. Web application, REST API and mobile app share one database, one login and one approval engine.
 
-## About Laravel
+| Part | Built with |
+|---|---|
+| Server | Laravel 13, PHP 8.3, MariaDB 10.11+ or MySQL 8, Redis, Horizon, Reverb |
+| Web | Vue 3, TypeScript, Inertia, Tailwind, shadcn-vue |
+| Mobile | Flutter (Android and iOS) in `mobile/` |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Try it on your computer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+You need PHP 8.3 (redis, pdo_mysql, intl, gd, zip, pcntl), Composer, Node 22, MariaDB and Redis.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm ci
+cp .env.example .env          # set APP_ENV=local, APP_DEBUG=true, APP_URL=http://127.0.0.1:8000, SESSION_SECURE_COOKIE=false,
+                              # HRMS_TWO_FACTOR_REQUIRED=false, the DB_ values, any REVERB_APP_ID/KEY/SECRET,
+                              # REVERB_HOST=127.0.0.1, REVERB_PORT=8080, REVERB_SCHEME=http, REVERB_ALLOWED_ORIGINS=127.0.0.1
+php artisan key:generate
+php artisan migrate --seed --seeder=MasterSeeder
+HRMS_DEMO_PASSWORD='choose-one' php artisan db:seed --class=DemoSeeder     # fictional people, never in production
+npm run build
+php artisan serve &  php artisan horizon &  php artisan reverb:start &
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Demo logins: `admin`, `management`, `hr`, `finance`, `payroll`, `head`, `manager`, `executive`, `servicehead`, `engineer`, `it`, all `@example.com`.
 
-## Contributing
+## Where to read next
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| You want to | Read |
+|---|---|
+| Install on a server, or upgrade | [INSTALLATION](docs/INSTALLATION.md), [DEPLOYMENT](docs/DEPLOYMENT.md) |
+| Bring the KPI software across | [ADMIN_MANUAL](docs/ADMIN_MANUAL.md#moving-from-the-kpi-software) |
+| Set up HR policies and payroll | [ADMIN_MANUAL](docs/ADMIN_MANUAL.md), [PAYROLL_CONFIGURATION](docs/PAYROLL_CONFIGURATION.md) |
+| Build the mobile app | [FLUTTER_SETUP](docs/FLUTTER_SETUP.md), [FIREBASE_SETUP](docs/FIREBASE_SETUP.md) |
+| Connect SAP, CRM, STMS, PEMS, biometric | [INTEGRATION_GUIDE](docs/INTEGRATION_GUIDE.md) |
+| Understand or extend the code | [ARCHITECTURE](docs/ARCHITECTURE.md), [DATABASE_SCHEMA](docs/DATABASE_SCHEMA.md), [API_DOCUMENTATION](docs/API_DOCUMENTATION.md) |
+| Know what was and was not tested | [TEST_REPORT](docs/TEST_REPORT.md), [KNOWN_LIMITATIONS](docs/KNOWN_LIMITATIONS.md) |
 
-## Code of Conduct
+## Folders
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Domain      business rules, one folder per area (Attendance, Kpi, Leave, Payroll, Workflow, ...)
+app/Http        web pages and API controllers
+config/hrms*.php  modules, roles, permissions, records and workflows
+database        migrations and seeders
+resources/js    web application
+mobile          Flutter application
+deploy, docker, scripts   server configuration, containers, deploy/backup/restore
+docs            manuals and reference
+tests           unit, feature, concurrency, browser and load tests
+```
